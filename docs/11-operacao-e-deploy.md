@@ -52,6 +52,8 @@ npm run typecheck && npm test
 | `npx firebase deploy --only functions:<nome>` | uma Function |
 | `npm run db:bootstrap` | `config/app` + catálogo (exige `gcloud auth application-default login`) |
 | `npm run db:rebuild-cards` | recalcula todos os `searchCards` |
+| `npm run admin:deploy` | build e publicação do portal de moderação no Hosting (alvo `admin`; primeira vez: [doc 23](23-portal-moderacao.md), 23.6) |
+| `npm run admin:set-moderator -- <email> [--remove]` | dá ou tira o acesso ao portal |
 
 ### Ordem quando uma mudança mexe em várias partes
 

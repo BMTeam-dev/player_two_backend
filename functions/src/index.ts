@@ -32,3 +32,12 @@ export { revealBlindReviews, submitReview } from './reviews/reviewFunctions.js';
 export { onReviewWrittenStats, onSessionWrittenStats } from './stats/statsTriggers.js';
 export { blockUser, submitReport, unblockUser } from './safety/safetyCallables.js';
 export { onUserStatusChanged } from './moderation/onUserStatusChanged.js';
+export {
+  adminGetReport,
+  adminGetUser,
+  adminListReports,
+  adminModerateUser,
+  adminRestoreUser,
+  adminUpdateReport,
+  liftExpiredSuspensions,
+} from './admin/adminCallables.js';

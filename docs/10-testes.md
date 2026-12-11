@@ -66,6 +66,7 @@ limpa as coleções no `beforeEach` e passa um `NOW` fixo.
 | `stats.test.ts` | `sessionStatsUids`, `reviewStatsUid`, `computeStats`, `refreshUserStats` | [19](19-functions-stats.md#195-testes) |
 | `safety.test.ts` | `parseTargetUid`, `blockUser`, `unblockUser`, `parseReportInput`, `priorityOf`, `submitReport` | [20](20-functions-safety.md#203-testes) |
 | `moderation.test.ts` | `statusChange`, `restrictUser`, `restoreUser` (Auth falso injetado) | [21](21-function-moderation.md#216-testes) |
+| `admin.test.ts` | Portal de moderação: claim, fila, detalhe, suspender/banir/reativar, `liftExpiredSuspensions` | [23](23-portal-moderacao.md#238-testes) |
 
 ## 10.3 Por que a lógica recebe `db` e `now`
 

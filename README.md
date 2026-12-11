@@ -20,13 +20,15 @@ Plano e modelo de dados: `MVP.md` e `MODELO_DE_DADOS.md` no repo do app.
 | `scripts/data/` | Catálogo de jogos e `config/app` |
 | `scripts/bootstrap.ts` | Grava config + jogos (emulador ou produção) |
 | `scripts/seed-dev.ts` | 30 jogadores fake - **só emulador** |
+| `scripts/set-moderator.ts` | Dá ou tira o acesso ao portal de moderação |
+| `admin/` | Portal de moderação (React + Vite, Firebase Hosting) - ver `docs/23-portal-moderacao.md` |
 | `test/` | Testes das regras contra o emulador |
 
 ## Pré-requisitos
 
 - Node 22+
 - Java 21+ (emuladores)
-- `npm install` (instala também `functions/`)
+- `npm install` (instala também `functions/` e `admin/`)
 
 O Firebase CLI vem como dependência (`npx firebase ...`). Para deploy, é
 preciso `npx firebase login` antes.

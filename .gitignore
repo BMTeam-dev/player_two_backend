@@ -1,5 +1,8 @@
 node_modules/
 functions/lib/
+admin/dist/
+# Cache do deploy do Hosting.
+.firebase/
 
 # Dados locais do emulador (npm run emulators exporta aqui ao sair)
 .emulator-data/
@@ -17,6 +20,9 @@ pubsub-debug.log
 *-sa.json
 .env
 .env.*
+# Portal: o exemplo e a config dos emuladores (sem nada de produção) entram no git.
+!admin/.env.example
+!admin/.env.emulators
 *.local
 
 .DS_Store

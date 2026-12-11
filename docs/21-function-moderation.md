@@ -13,9 +13,10 @@
 
 ## 21.1 Como a moderação usa
 
-Sem painel admin (MVP.md 12.2). A moderação abre `users/{uid}` no Console e
-troca `status` para `suspended` ou `banned`. O trigger aplica o resto. Para
-desfazer, a moderação volta o `status` para `active`.
+Pelo [portal de moderação](23-portal-moderacao.md), que troca o `status`
+e registra a ação. Editar `users/{uid}.status` direto no Console continua
+funcionando (o trigger não sabe de onde veio a mudança), mas fica sem
+registro em `moderationActions` e sem prazo.
 
 ## 21.2 Suspender ou banir (`restrictUser`)
 
@@ -80,8 +81,8 @@ sai na primeira linha. O custo é uma invocação curta a mais por escrita.
 
 ## 21.5 O que fica para depois
 
-- **Suspensão com prazo** (`moderationActions.until`): hoje a moderação volta
-  o status à mão. Uma agendada pode fazer isso sozinha.
+- ~~**Suspensão com prazo**~~: feita pela agendada `liftExpiredSuspensions`
+  ([doc 23](23-portal-moderacao.md)), para as suspensões do portal.
 - **Aviso no app:** a conta desativada não consegue entrar. A tela de login
   precisa explicar o erro `auth/user-disabled` (parte do app).
 - **Avaliações** escritas por quem foi banido continuam visíveis. Esconder é

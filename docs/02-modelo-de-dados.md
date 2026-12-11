@@ -61,7 +61,7 @@ Firestore
 │   └── messages/{messageId} .............. Message            (cliente* + Function)
 ├── reviews/{sessionId}_{authorUid} ....... Review             (Function - tarefa 29)
 ├── reports/{reportId} .................... Report             (Function - tarefa 31)
-└── moderationActions/{actionId} .......... ModerationAction   (Function/admin)
+└── moderationActions/{actionId} .......... ModerationAction   (portal de moderação, doc 23)
 
 Realtime Database
 └── status/{uid} .......................... Presence           (cliente*)

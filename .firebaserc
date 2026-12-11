@@ -1,5 +1,15 @@
 {
   "projects": {
     "default": "mynoobpro-26215"
-  }
+  },
+  "targets": {
+    "mynoobpro-26215": {
+      "hosting": {
+        "admin": [
+          "mynoobpro-moderacao"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }
