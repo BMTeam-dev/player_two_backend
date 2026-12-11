@@ -78,7 +78,9 @@ export type ReportReason = (typeof REPORT_REASONS)[number];
 
 export type ReportStatus = 'open' | 'reviewing' | 'actioned' | 'dismissed';
 export type ReportPriority = 'low' | 'normal' | 'high';
-export type ModerationType = 'warn' | 'hide_content' | 'suspend' | 'ban' | 'revoke_companion';
+// `restore`: a conta voltou para `active` (pelo portal ou no fim do prazo de
+// uma suspensão); fica no histórico junto com o que foi desfeito.
+export type ModerationType = 'warn' | 'hide_content' | 'suspend' | 'ban' | 'revoke_companion' | 'restore';
 
 // `availabilityRank` usado para ordenar a busca (searchCards).
 export const AVAILABILITY_RANK: Record<AvailabilityState, number> = {
@@ -464,11 +466,15 @@ export interface ModerationAction {
   id: string;
   targetUserId: string;
   type: ModerationType;
-  reason: ReportReason;
+  reason: ReportReason | null; // null só em `restore`
   note: string | null;
   reportIds: string[];
   contentRef: { targetType: ReportTargetType; targetId: string } | null;
   until: TimestampLike | null;
+  // Só em `suspend`: quando deixou de valer (fim do prazo, reativação ou outra
+  // punição por cima). `null` = suspensão em vigor, que a agendada
+  // liftExpiredSuspensions encerra ao passar de `until`.
+  liftedAt?: TimestampLike | null;
   moderatorId: string | null;
   automatic: boolean;
   createdAt: TimestampLike;

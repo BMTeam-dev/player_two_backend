@@ -85,7 +85,7 @@ igualdade combinando os índices de campo único.
 | `status` | `scheduledEnd ↑` | Job que passa sessões para "aguardando confirmação" |
 | `status` | `endedAt ↑` | Job de conclusão automática (`autoCompleteAfterHours`) |
 
-## 4.5 `conversations`, `reviews`, `reports`
+## 4.5 `conversations`, `reviews`, `reports`, `moderationActions`
 
 | Coleção | Igualdade / contém | Ordenação | Consulta prevista |
 |---|---|---|---|
@@ -94,7 +94,13 @@ igualdade combinando os índices de campo único.
 | `reviews` | `visible` | `createdAt ↑` | Job que publica avaliações (janela dupla-cega) |
 | `reviews` | `targetId`, `visible` | `rating ↑` | `average('rating')` das stats ([19](19-functions-stats.md)) |
 | `sessions` | `providerId` | `responseMinutes ↑` | `average('responseMinutes')` das stats ([19](19-functions-stats.md)) |
-| `reports` | `status` | `priority ↓`, `createdAt ↑` | Fila de moderação |
+| `reports` | `status` | `priority ↓`, `createdAt ↑` | Fila filtrada por prioridade (a igualdade em `priority` usa este índice) |
+| `reports` | `status` | `createdAt ↑` | Fila do portal: abertas e em análise, as mais antigas primeiro ([23](23-portal-moderacao.md)) |
+| `reports` | `status` | `updatedAt ↓` | Fila do portal: decididas, as mais recentes primeiro |
+| `reports` | `status`, `priority` | `updatedAt ↓` | Decididas filtradas por prioridade |
+| `reports` | `targetUserId` | `createdAt ↓` | Histórico de denúncias contra alguém |
+| `moderationActions` | `targetUserId` | `createdAt ↓` | Histórico de ações sobre alguém |
+| `moderationActions` | `type`, `liftedAt` | `until ↑` | `liftExpiredSuspensions`: suspensões vencidas |
 
 ## 4.6 Consultas das Functions de hoje
 

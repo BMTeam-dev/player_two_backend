@@ -44,6 +44,7 @@ Este repositório guarda e testa tudo o que roda **dentro** do Firebase:
 | 20 | [Functions de bloquear e denunciar](20-functions-safety.md) | `blockUser`, `unblockUser` e `submitReport`: conversas trancadas, sessões canceladas, evidência, prioridade e limite diário |
 | 21 | [Function `onUserStatusChanged`](21-function-moderation.md) | Moderação: suspender ou banir pelo Console tranca conversas, cancela sessões, desativa anúncios e a conta |
 | 22 | [Function `deleteAccount`](22-function-deleteAccount.md) | Exclusão de conta: o que apaga, o que anonimiza e o que mantém |
+| 23 | [Portal de moderação](23-portal-moderacao.md) | Web app `admin/` e callables `admin*`: fila de denúncias, suspender com prazo, banir, reativar; acesso pela claim `moderator` |
 
 ## Mapa rápido
 
@@ -69,6 +70,7 @@ flowchart LR
       ST2[onSessionWrittenStats / onReviewWrittenStats<br/>triggers Firestore]
       SF[blockUser / unblockUser / submitReport<br/>callables]
       MO[onUserStatusChanged<br/>trigger Firestore]
+      AD[admin* + liftExpiredSuspensions<br/>callables + agendada]
     end
   end
 
@@ -100,6 +102,8 @@ flowchart LR
   FS -- status mudou --> MO
   MO -- tranca, cancela, desativa conta --> FS
   MO -- disabled, revoga tokens --> Auth
+  Portal[Portal de moderação] -- chama --> AD
+  AD -- reports, moderationActions, users.status --> FS
 ```
 
 ## Functions publicadas hoje
