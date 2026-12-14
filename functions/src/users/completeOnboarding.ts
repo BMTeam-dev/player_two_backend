@@ -8,7 +8,7 @@ export const completeOnboarding = onCall(async request => {
     throw new HttpsError('unauthenticated', 'Faça login para continuar.');
   }
   const { uid, token } = request.auth;
-  // Login só via Google: o e-mail sempre vem no token. Se faltar, é conta
+  // Google e e-mail/senha sempre trazem o e-mail no token. Se faltar, é conta
   // criada por outro caminho (ex: anônima) e não deveria ter perfil.
   if (!token.email) {
     throw new HttpsError('failed-precondition', 'Conta sem e-mail.', { reason: 'invalid_input' });

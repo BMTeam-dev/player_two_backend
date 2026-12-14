@@ -41,7 +41,7 @@ Na prática:
 | Storage | `mynoobpro-26215.firebasestorage.app` | `southamerica-east1` | Só avatares na v0 |
 | Cloud Functions (2ª geração) | — | `southamerica-east1` | Padrão definido em `globalOptions.ts` |
 | Cloud Functions: `onPresenceWritten` | — | `us-central1` | Trigger de RTDB precisa estar na região da instância |
-| Auth | — | global | Login **só via Google** (decisão de 24/10/2026) |
+| Auth | — | global | Login via Google ou e-mail/senha (desde 14/12/2026; antes, só Google). E-mail/senha é ativado pelo bloco `auth` do `firebase.json` |
 
 Projeto: **`mynoobpro-26215`**, plano Blaze, com alertas de orçamento de US$ 10, 25 e 50.
 
