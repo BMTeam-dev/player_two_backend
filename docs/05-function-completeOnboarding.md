@@ -46,8 +46,8 @@ await completeOnboarding({
 ### Adaptador (`completeOnboarding.ts`)
 
 1. Sem `request.auth`, o adaptador lança `unauthenticated`.
-2. Sem `token.email`, lança `failed-precondition`. O login é só via Google,
-   então o e-mail sempre vem. Faltar e-mail indica conta criada por outro
+2. Sem `token.email`, lança `failed-precondition`. Google e e-mail/senha
+   sempre trazem o e-mail (no segundo, pode vir não verificado). Faltar e-mail indica conta criada por outro
    caminho (ex: anônima).
 3. Calcula `now = Timestamp.now()`.
 4. Chama `parseOnboardingInput(request.data, now.toDate())`.
